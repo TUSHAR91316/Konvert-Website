@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from '../components/GithubIcon';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 import { useModal } from '../hooks/useModal';
 import { useGitHubReleases } from '../hooks/useGitHubReleases';
 import { 
@@ -16,10 +17,7 @@ import {
 
 export const Home: React.FC = () => {
   usePageSeo({
-    title: 'Konvert - #1 Privacy-First File Converter & Image Compressor (Offline & Free)',
-    description: 'Convert files and compress images 100% locally on your device with zero cloud telemetry. Fast, offline-ready file converter for Android, Windows, and Web. No ads, no paywalls.',
-    keywords: 'offline file converter, free image compressor, privacy pdf converter, docx to pdf offline, local file converter, android file converter apk, windows file converter',
-    canonicalPath: '/',
+    ...ROUTE_SEO['/'],
   });
 
   const [modalOpen, setModalOpen] = useState(false);

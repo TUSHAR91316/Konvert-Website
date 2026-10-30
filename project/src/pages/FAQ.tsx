@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, Users, Search, MessageSquare, X } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 
 interface FAQItem {
   question: string;
@@ -152,10 +153,7 @@ const FAQ_DATA: FAQItem[] = [
 
 export const FAQ: React.FC = () => {
   usePageSeo({
-    title: 'Frequently Asked Questions (FAQ) — Konvert',
-    description: 'Direct answers about Konvert architecture, on-device image processing, Docker self-hosting, format support, and VirusTotal threat scanning.',
-    keywords: 'konvert faq, offline file converter questions, docker document converter help, virustotal file scanner guide, privacy file converter support',
-    canonicalPath: '/faq',
+    ...ROUTE_SEO['/faq'],
     schema: FAQ_SCHEMA,
   });
 
@@ -175,7 +173,7 @@ export const FAQ: React.FC = () => {
   });
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -290,6 +288,6 @@ export const FAQ: React.FC = () => {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 };

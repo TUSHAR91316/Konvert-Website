@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Terminal, Copy, Check, Shield, Network, Zap, CloudLightning } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 import { VIRUSTOTAL_SIGNUP_URL, NGROK_DASHBOARD_URL } from '../constants/links';
 
 interface CopyBtnProps {
@@ -37,10 +38,7 @@ const CopyButton: React.FC<CopyBtnProps> = ({ text }) => {
 
 export const SelfHosting: React.FC = () => {
   usePageSeo({
-    title: 'Self-Hosting Docker Backend Guide — Konvert',
-    description: 'Step-by-step tutorial on deploying your private Docker document conversion microservice with Ngrok and configuring VirusTotal pre-flight malware protection.',
-    keywords: 'self host document converter, docker converter setup, libreoffice headless docker, ngrok tunnel backend, private docx to pdf backend',
-    canonicalPath: '/self-hosting',
+    ...ROUTE_SEO['/self-hosting'],
     schema: {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
@@ -76,7 +74,7 @@ export const SelfHosting: React.FC = () => {
   const ngrokCmd = `ngrok http 8080 --url=your-domain.ngrok-free.app`;
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -296,6 +294,6 @@ export const SelfHosting: React.FC = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };

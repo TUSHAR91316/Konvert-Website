@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Bell, Lightbulb, MessageCircle, Wrench, MessageSquare, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '../components/GithubIcon';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 import { GITHUB_DISCUSSIONS_URL } from '../constants/links';
 
 const DISCUSSION_CHANNELS = [
@@ -42,14 +43,11 @@ const DISCUSSION_CHANNELS = [
 
 export const Community: React.FC = () => {
   usePageSeo({
-    title: 'Community & Discussions — Konvert',
-    description: 'Join the Konvert open-source community. Participate in feature discussions, troubleshooting, architecture RFCs, and release announcements on GitHub.',
-    keywords: 'konvert community, open source converter discussion, privacy converter forum, feature requests',
-    canonicalPath: '/community',
+    ...ROUTE_SEO['/community'],
   });
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -128,6 +126,6 @@ export const Community: React.FC = () => {
           <li>Do not post personal credentials, private tokens, or sensitive API keys.</li>
         </ul>
       </section>
-    </main>
+    </div>
   );
 };

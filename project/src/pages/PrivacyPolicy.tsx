@@ -2,18 +2,16 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Shield } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 import { GITHUB_REPO_URL } from '../constants/links';
 
 export const PrivacyPolicy: React.FC = () => {
   usePageSeo({
-    title: 'Privacy Policy & Zero-Cloud Guarantee — Konvert',
-    description: 'Learn how Konvert protects your data with a strict 100% on-device processing model, Bring Your Own Backend (BYOB) Docker architecture, and zero telemetry.',
-    keywords: 'konvert privacy policy, zero cloud retention converter, private file conversion, no tracking converter',
-    canonicalPath: '/privacy-policy',
+    ...ROUTE_SEO['/privacy-policy'],
   });
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -55,6 +53,6 @@ export const PrivacyPolicy: React.FC = () => {
           <p>If you have any questions or concerns regarding our Privacy Policy or data processing practices, please reach out via our GitHub repository: <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--emerald-500)', textDecoration: 'none' }}>Konvert GitHub</a>.</p>
         </div>
       </div>
-    </main>
+    </div>
   );
 };

@@ -1,8 +1,8 @@
-const CACHE_NAME = 'konvert-cache-v2';
+const CACHE_NAME = 'konvert-cache-v3';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/readme_icon.webp',
+  '/icon-192.webp',
   '/manifest.json'
 ];
 

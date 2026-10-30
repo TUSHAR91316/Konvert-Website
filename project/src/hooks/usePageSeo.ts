@@ -1,14 +1,10 @@
 import { useEffect } from 'react';
+import { absoluteUrl, type RouteSeo } from '../seo/routes';
 
-const BASE_URL = 'https://konvert-website.vercel.app';
-const DEFAULT_TITLE = 'Konvert - Privacy-First File Converter for Android & Windows';
-const DEFAULT_DESC = 'Konvert is a powerful, privacy-focused offline file converter. Compress images, compile PDFs, and convert documents locally with zero cloud telemetry.';
+const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-export interface PageSeoOptions {
-  title: string;
-  description?: string;
-  keywords?: string;
-  canonicalPath?: string;
+export interface PageSeoOptions extends Omit<RouteSeo, 'heading'> {
+  heading?: string;
   schema?: Record<string, unknown>;
 }
 
@@ -33,43 +29,43 @@ const updateCanonicalLink = (url: string): void => {
 };
 
 /**
- * Custom hook to dynamically manage Page Title, Meta Description,
- * Canonical URL, OpenGraph, Twitter Cards, and JSON-LD schema per route.
+ * Keeps Page Title, Meta Description, Robots, Canonical URL, OpenGraph,
+ * Twitter Cards, and JSON-LD schema in sync with the active route during
+ * client-side navigation. The initial values are prerendered at build time.
  */
 export const usePageSeo = ({
   title,
-  description = DEFAULT_DESC,
+  description,
   keywords,
-  canonicalPath = '',
+  path,
+  noindex,
   schema,
 }: PageSeoOptions): void => {
   useEffect(() => {
-    // 1. Update Title
-    document.title = title;
+    const canonicalUrl = absoluteUrl(path);
 
-    // 2. Update Standard Meta Description & Keywords
+    document.title = title;
     updateMetaTag('name', 'description', description);
     if (keywords) {
       updateMetaTag('name', 'keywords', keywords);
     }
+    updateMetaTag('name', 'robots', noindex ? 'noindex, follow' : INDEX_ROBOTS);
+    if (noindex) {
+      document.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      updateCanonicalLink(canonicalUrl);
+    }
 
-    // 3. Update Canonical URL
-    const canonicalUrl = `${BASE_URL}${canonicalPath ? (canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`) : ''}`;
-    updateCanonicalLink(canonicalUrl);
-
-    // 4. Update OpenGraph Tags
     updateMetaTag('property', 'og:title', title);
     updateMetaTag('property', 'og:description', description);
     updateMetaTag('property', 'og:url', canonicalUrl);
 
-    // 5. Update Twitter Cards
     updateMetaTag('name', 'twitter:title', title);
     updateMetaTag('name', 'twitter:description', description);
-    updateMetaTag('name', 'twitter:url', canonicalUrl);
 
-    // 6. Inject / Update Page Specific JSON-LD Schema (if provided)
     let schemaScript: HTMLScriptElement | null = null;
     if (schema) {
+      document.getElementById('page-jsonld-schema')?.remove();
       schemaScript = document.createElement('script');
       schemaScript.type = 'application/ld+json';
       schemaScript.id = 'page-jsonld-schema';
@@ -78,12 +74,7 @@ export const usePageSeo = ({
     }
 
     return () => {
-      document.title = DEFAULT_TITLE;
-      updateMetaTag('name', 'description', DEFAULT_DESC);
-      updateCanonicalLink(BASE_URL);
-      if (schemaScript && schemaScript.parentNode) {
-        schemaScript.parentNode.removeChild(schemaScript);
-      }
+      schemaScript?.remove();
     };
-  }, [title, description, keywords, canonicalPath, schema]);
+  }, [title, description, keywords, path, noindex, schema]);
 };

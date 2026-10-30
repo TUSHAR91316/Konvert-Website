@@ -7,6 +7,7 @@ import {
 import { useToast } from '../context/ToastContext';
 import { GithubIcon } from '../components/GithubIcon';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 import type { FeedbackCategory } from '../types/feedback';
 import { 
   RATING_LABELS, 
@@ -26,10 +27,7 @@ const CATEGORIES: { id: FeedbackCategory; label: string; icon: React.FC<{ style?
 
 export const Feedback: React.FC = () => {
   usePageSeo({
-    title: 'Feedback & Suggestions Hub — Konvert',
-    description: 'Help shape future releases of Konvert. Submit in-app bug reports, suggest file format converters, or open public GitHub issues with diagnostic logs.',
-    keywords: 'konvert feedback, suggest feature, report bug file converter, konvert issues, feedback hub',
-    canonicalPath: '/feedback',
+    ...ROUTE_SEO['/feedback'],
   });
   const { showToast } = useToast();
 
@@ -90,7 +88,7 @@ export const Feedback: React.FC = () => {
   };
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -350,6 +348,6 @@ export const Feedback: React.FC = () => {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 };

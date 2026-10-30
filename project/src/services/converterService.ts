@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 
 export interface UploadedFile {
   id: string;
@@ -82,6 +81,7 @@ export const compressSingleImage = async (
 export const compileImagesToPdf = async (files: UploadedFile[]): Promise<Blob> => {
   if (files.length === 0) throw new Error('No files provided for PDF compilation');
 
+  const { jsPDF } = await import('jspdf');
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: 'a4' });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();

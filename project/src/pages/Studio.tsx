@@ -3,13 +3,11 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { ConverterWidget } from '../components/ConverterWidget';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { ROUTE_SEO } from '../seo/routes';
 
 export const Studio: React.FC = () => {
   usePageSeo({
-    title: 'Free Online Image Compressor & PDF Compiler — Konvert Studio',
-    description: 'Compress PNG, JPG, and WEBP images locally in your browser memory and compile multi-page PDF documents with zero file uploads or server retention.',
-    keywords: 'online image compressor, browser image to pdf, free offline photo compression, local pdf maker, secure in-browser converter',
-    canonicalPath: '/studio',
+    ...ROUTE_SEO['/studio'],
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -33,7 +31,7 @@ export const Studio: React.FC = () => {
   });
 
   return (
-    <main className="page-container" style={{ paddingBottom: '4rem' }}>
+    <div className="page-container" style={{ paddingBottom: '4rem' }}>
       <Link to="/" className="back-link" style={{ marginBottom: '2rem' }}>
         <ArrowLeft style={{ width: '16px', height: '16px' }} />
         <span>Back to Home</span>
@@ -58,6 +56,6 @@ export const Studio: React.FC = () => {
       <div style={{ maxWidth: '840px', margin: '0 auto' }}>
         <ConverterWidget />
       </div>
-    </main>
+    </div>
   );
 };
