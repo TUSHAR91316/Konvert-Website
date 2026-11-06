@@ -3,9 +3,9 @@
 > **Privacy-First File Conversion & Compression Engine**  
 > Run 100% locally on your device or connect your private self-hosted Docker microservice.
 
-[![GitHub license](https://img.shields.io/github/license/TUSHAR91316/Konvert?color=10b981)](https://github.com/TUSHAR91316/Konvert/blob/main/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/TUSHAR91316/Konvert?color=06b6d4)](https://github.com/TUSHAR91316/Konvert/releases)
-[![Build Status](https://img.shields.io/badge/Build-Passing-10b981)](https://github.com/TUSHAR91316/Konvert)
+[![GitHub license](https://img.shields.io/github/license/TUSHAR91316/Konvert-Website?color=10b981)](https://github.com/TUSHAR91316/Konvert-Website/blob/main/LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/TUSHAR91316/Konvert-Website?color=06b6d4)](https://github.com/TUSHAR91316/Konvert-Website/releases)
+[![Build Status](https://img.shields.io/badge/Build-Passing-10b981)](https://github.com/TUSHAR91316/Konvert-Website)
 
 ---
 

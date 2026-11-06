@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TUSHAR91316/Konvert/releases">
-    <img src="https://img.shields.io/github/v/release/TUSHAR91316/Konvert?color=10b981&label=Release" alt="Latest Release">
+  <a href="https://github.com/TUSHAR91316/Konvert-Website/releases">
+    <img src="https://img.shields.io/github/v/release/TUSHAR91316/Konvert-Website?color=10b981&label=Release" alt="Latest Release">
   </a>
-  <a href="https://github.com/TUSHAR91316/Konvert/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/TUSHAR91316/Konvert?color=06b6d4" alt="License">
+  <a href="https://github.com/TUSHAR91316/Konvert-Website/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/TUSHAR91316/Konvert-Website?color=06b6d4" alt="License">
   </a>
 </p>
 
@@ -84,15 +84,15 @@ This project uses **GitHub Actions** to enjoy a modern DevOps workflow.
 
 | Workflow | Status | Description |
 | :--- | :--- | :--- |
-| **Flutter CI** | ![Flutter CI](https://github.com/TUSHAR91316/converter_app/actions/workflows/flutter_ci.yml/badge.svg?branch=main) | Automatically lints, tests, and builds the Android APK on every push. **Artifacts (APKs) are downloadable** from the Actions tab. |
-| **Backend CI** | ![Backend CI](https://github.com/TUSHAR91316/converter_app/actions/workflows/backend_ci.yml/badge.svg?branch=main) | Lints Python code and verifies the Docker build to prevent deployment errors. |
+| **Flutter CI** | ![Flutter CI](https://github.com/TUSHAR91316/Konvert-Website/actions/workflows/flutter_ci.yml/badge.svg?branch=main) | Automatically lints, tests, and builds the Android APK on every push. **Artifacts (APKs) are downloadable** from the Actions tab. |
+| **Backend CI** | ![Backend CI](https://github.com/TUSHAR91316/Konvert-Website/actions/workflows/backend_ci.yml/badge.svg?branch=main) | Lints Python code and verifies the Docker build to prevent deployment errors. |
 
 ## 🚀 Getting Started!
 
 This application relies on a local Docker backend securely exposed via an ngrok Tunnel with a static domain, eliminating cloud hosting costs while retaining global accessibility for your mobile app.
 
 1. **Download the Backend Files**
-   Because Konvert is privacy-first, you can download the backend server files (`backend.zip`) directly from our [Public GitHub Releases Page](https://github.com/TUSHAR91316/Konvert/releases). Extract this `backend.zip` folder to your computer.
+   Because Konvert is privacy-first, you can download the backend server files (`backend.zip`) directly from our [Public GitHub Releases Page](https://github.com/TUSHAR91316/Konvert-Website/releases). Extract this `backend.zip` folder to your computer.
 2. **Configure Your Credentials**:
    Inside the extracted folder, rename `.env.example` to `.env`. Paste your free Ngrok Auth Token and Static Domain inside this file.
 3. **Run the Backend (Docker Compose)**:
