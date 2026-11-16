@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/googlee2859be68471f70c.html",
+      "destination": "/googlee2859be68471f70c.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/:path*",
@@ -30,7 +36,7 @@
       ]
     },
     {
-      "source": "/(sitemap\\.xml|robots\\.txt)",
+      "source": "/(sitemap\\.xml|robots\\.txt|googlee2859be68471f70c\\.html)",
       "headers": [
         {
           "key": "Cache-Control",
