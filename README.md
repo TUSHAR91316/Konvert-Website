@@ -17,8 +17,8 @@
   <a href="https://github.com/TUSHAR91316/Konvert-Website/releases">
     <img src="https://img.shields.io/github/v/release/TUSHAR91316/Konvert-Website?color=10b981&label=Release" alt="Latest Release">
   </a>
-  <a href="https://github.com/TUSHAR91316/Konvert-Website/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/TUSHAR91316/Konvert-Website?color=06b6d4" alt="License">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-Proprietary-red?style=flat-square" alt="Proprietary License">
   </a>
 </p>
 
@@ -102,3 +102,19 @@ This application relies on a local Docker backend securely exposed via an ngrok 
    ```
 4. **Configure App Settings**:
    Launch the app on your device/emulator. Navigate to the **Settings** screen inside Konvert and paste your static `.ngrok-free.app` URL into the "Backend URL" field to connect globally instantly!
+
+---
+
+## 📄 License
+
+Konvert-Website is **closed-source, proprietary software** governed by the **[Proprietary License (All Rights Reserved)](LICENSE)**. Personal, non-commercial use is permitted; copying, modifying, redistributing, or selling the software is prohibited without written permission from the copyright holder.
+
+### Third-Party Open-Source Notices
+While this project is proprietary, the website and bundled backend configuration rely on the following open-source projects, each governed by its own license:
+| Component | License | Usage |
+|---|---|---|
+| **React / React DOM / React Router** | MIT | Web interface and client routing |
+| **Vite / Lucide React / jsPDF** | MIT / ISC | Build tooling, UI icons, and browser PDF tools |
+| **FastAPI** | MIT | Self-hosted Python REST API backend |
+| **Uvicorn / pypdf / psutil** | BSD-3-Clause | ASGI server, PDF operations, and telemetry |
+| **LibreOffice (Headless)** | MPL-2.0 | Containerized document conversion runtime |
