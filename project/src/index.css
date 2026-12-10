@@ -1075,14 +1075,14 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.65;
 }
 
-.release-body h1, .release-body h2, .release-body h3 {
+.release-body h3, .release-body h4, .release-body h5 {
     color: var(--text-main);
     font-weight: 700;
     margin: 1rem 0 0.4rem;
 }
-.release-body h1 { font-size: 1.25rem; }
-.release-body h2 { font-size: 1.05rem; }
-.release-body h3 { font-size: 0.95rem; }
+.release-body h3 { font-size: 1.25rem; }
+.release-body h4 { font-size: 1.05rem; }
+.release-body h5 { font-size: 0.95rem; }
 .release-body p { margin-bottom: 0.65rem; }
 .release-body ul, .release-body ol { margin-left: 1.25rem; margin-bottom: 0.65rem; }
 .release-body li { margin-bottom: 0.25rem; }

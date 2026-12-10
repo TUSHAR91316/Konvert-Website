@@ -25,9 +25,11 @@ export const Roadmap: React.FC = () => {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/```[\w]*\n?([\s\S]*?)```/gm, (_, code) => `<pre><code>${code.trim()}</code></pre>`)
-      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-      .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-      .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+      // Release notes sit under each release's <h2>, so their headings start at <h3>
+      // to keep a single <h1> per page and a valid heading outline.
+      .replace(/^### (.+)$/gm, '<h5>$1</h5>')
+      .replace(/^## (.+)$/gm, '<h4>$1</h4>')
+      .replace(/^# (.+)$/gm, '<h3>$1</h3>')
       .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')

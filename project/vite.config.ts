@@ -3,6 +3,7 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { ROUTE_SEO, NOT_FOUND_SEO, absoluteUrl, type RouteSeo } from './src/seo/routes.ts';
+import { buildPageJsonLd } from './src/seo/schemas.ts';
 
 const escapeHtml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -34,6 +35,12 @@ const renderRoute = (template: string, route: RouteSeo): string => {
     html = html.replace(/\s*<link rel="canonical"[^>]*>/, '');
   } else {
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  }
+  const jsonLd = buildPageJsonLd(route);
+  if (jsonLd) {
+    // Escape '<' so page text can never close the script element early.
+    const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+    html = html.replace('</head>', `  <script type="application/ld+json" id="page-jsonld-schema">${json}</script>\n  </head>`);
   }
   return html.replace('<div id="root"></div>', `${renderNoscript(route)}\n    <div id="root"></div>`);
 };

@@ -6,29 +6,7 @@ import { usePageSeo } from '../hooks/usePageSeo';
 import { ROUTE_SEO } from '../seo/routes';
 
 export const Studio: React.FC = () => {
-  usePageSeo({
-    ...ROUTE_SEO['/studio'],
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      'name': 'Konvert Local Conversion Studio',
-      'url': 'https://konvert-website.vercel.app/studio',
-      'applicationCategory': 'MultimediaApplication',
-      'operatingSystem': 'Any Web Browser',
-      'browserRequirements': 'Requires JavaScript and HTML5 Canvas support',
-      'offers': {
-        '@type': 'Offer',
-        'price': '0',
-        'priceCurrency': 'USD'
-      },
-      'featureList': [
-        'Browser-memory PNG, JPG, WEBP compression',
-        'Multi-page A4 PDF compilation',
-        'Quality percentage presets (90%, 75%, 50%)',
-        'Zero cloud uploads'
-      ]
-    }
-  });
+  usePageSeo(ROUTE_SEO['/studio']);
 
   return (
     <div className="page-container" style={{ paddingBottom: '4rem' }}>

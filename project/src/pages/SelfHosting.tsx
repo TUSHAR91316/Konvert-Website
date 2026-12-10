@@ -37,37 +37,7 @@ const CopyButton: React.FC<CopyBtnProps> = ({ text }) => {
 };
 
 export const SelfHosting: React.FC = () => {
-  usePageSeo({
-    ...ROUTE_SEO['/self-hosting'],
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      'name': 'How to Deploy a Private Self-Hosted Document Conversion Backend with Docker',
-      'description': 'Configure a zero-cloud document conversion microservice using Docker and Ngrok for the Konvert app.',
-      'step': [
-        {
-          '@type': 'HowToStep',
-          'name': 'Claim a Free Static Domain',
-          'text': 'Create a free account on ngrok.com, retrieve your auth token, and claim a free static forwarding domain.'
-        },
-        {
-          '@type': 'HowToStep',
-          'name': 'Start the Docker Backend Container',
-          'text': 'Run the pre-configured Docker Compose stack or run docker run -d -p 8080:8080 tushar91316/konvert-backend:latest.'
-        },
-        {
-          '@type': 'HowToStep',
-          'name': 'Connect to Konvert Mobile App',
-          'text': 'Paste your forwarding tunnel URL into the Konvert Settings screen and verify connection.'
-        },
-        {
-          '@type': 'HowToStep',
-          'name': 'Configure VirusTotal Threat Scanning',
-          'text': 'Obtain a free API key at virustotal.com and input it into Settings for client-side SHA-256 pre-flight checks.'
-        }
-      ]
-    }
-  });
+  usePageSeo(ROUTE_SEO['/self-hosting']);
 
   const dockerComposeCmd = `docker-compose up -d --build`;
   const runDockerCmd = `docker run -d -p 8080:8080 --name konvert-backend tushar91316/konvert-backend:latest`;

@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { absoluteUrl, type RouteSeo } from '../seo/routes';
+import { buildPageJsonLd, type JsonLd } from '../seo/schemas';
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 export interface PageSeoOptions extends Omit<RouteSeo, 'heading'> {
   heading?: string;
-  schema?: Record<string, unknown>;
+  /** Overrides the route's schema from PAGE_SCHEMAS. */
+  schema?: JsonLd;
 }
 
 const updateMetaTag = (attributeName: string, attributeValue: string, content: string): void => {
@@ -35,6 +37,7 @@ const updateCanonicalLink = (url: string): void => {
  */
 export const usePageSeo = ({
   title,
+  name,
   description,
   keywords,
   path,
@@ -63,18 +66,20 @@ export const usePageSeo = ({
     updateMetaTag('name', 'twitter:title', title);
     updateMetaTag('name', 'twitter:description', description);
 
+    // Replaces the prerendered page graph (same id) so it always matches the active route.
+    document.getElementById('page-jsonld-schema')?.remove();
     let schemaScript: HTMLScriptElement | null = null;
-    if (schema) {
-      document.getElementById('page-jsonld-schema')?.remove();
+    const jsonLd = buildPageJsonLd({ path, name, title, description, heading: title, noindex }, schema);
+    if (jsonLd) {
       schemaScript = document.createElement('script');
       schemaScript.type = 'application/ld+json';
       schemaScript.id = 'page-jsonld-schema';
-      schemaScript.textContent = JSON.stringify(schema);
+      schemaScript.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(schemaScript);
     }
 
     return () => {
       schemaScript?.remove();
     };
-  }, [title, description, keywords, path, noindex, schema]);
+  }, [title, name, description, keywords, path, noindex, schema]);
 };
