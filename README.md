@@ -1,116 +1,107 @@
-# Konvert - Advanced File Management & Conversion Tool
+# Konvert — Offline PDF Suite, Image Compressor & Private File Converter
 
 <p align="center">
-  <img src="readme_icon.png" width="150" alt="Konvert Logo">
+  <img src="readme_icon.png" width="140" alt="Konvert Logo">
 </p>
 
 <p align="center">
+  <a href="https://github.com/TUSHAR91316/Konvert-Website/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Android_APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK">
+  </a>
   <a href="https://konvert-website.vercel.app/">
-    <img src="https://img.shields.io/badge/Official-Website-blue?style=for-the-badge&logo=vercel" alt="Official Website">
+    <img src="https://img.shields.io/badge/Official-Website-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Official Website">
   </a>
   <a href="https://www.amazon.in/PrivateByte-Labs-Konvert/dp/B0GDRZLHZ7/">
-    <img src="https://img.shields.io/badge/Get_it_on-Amazon_Appstore-orange?style=for-the-badge&logo=amazon" alt="Available on Amazon Appstore">
+    <img src="https://img.shields.io/badge/Get_it_on-Amazon_Appstore-FF9900?style=for-the-badge&logo=amazon&logoColor=white" alt="Available on Amazon Appstore">
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/TUSHAR91316/Konvert-Website/releases">
-    <img src="https://img.shields.io/github/v/release/TUSHAR91316/Konvert-Website?color=10b981&label=Release" alt="Latest Release">
+    <img src="https://img.shields.io/github/v/release/TUSHAR91316/Konvert-Website?color=10b981&label=Release&style=flat-square" alt="Latest Release">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-Proprietary-red?style=flat-square" alt="Proprietary License">
   </a>
 </p>
 
-Konvert is a hybrid, secure, and powerful mobile application designed to handle file conversions and compression with a focus on **User Privacy** and **Security**. Unlike typical web tools, Konvert processes sensitive files (like Images) locally on your device whenever possible.
-
-## 🌟 Key Features
-
-### 1. 🔄 Smart File Conversion
-- **Hybrid Engine**: Automatically chooses the best way to convert your file.
-    - **Local**: Images to PDF (Processed entirely on-device).
-    - **Self-Hosted**: complex docs (DOCX, XLSX, PPTX) are handled securely by your own personal backend (LibreOffice).
-- **Supported Formats**:
-    - **Images**: JPG, PNG, WEBP, HEIC ➡️ PDF
-    - **Documents**: DOC, DOCX, TXT, RTF, ODT, HTML ➡️ PDF
-    - **Office**: XLS, XLSX, PPT, PPTX ➡️ PDF
-
-### 2. 📉 Compression Studio
-- **Compress Images**: Reduce image size efficiently.
-    - **Quality Mode**: Reduce by percentage (e.g., 80% quality).
-    - **Target Size Mode**: Specify your limit (e.g., "Max 500 KB"), and the app auto-optimizes.
-- **Shrink Docs**: (Coming Soon) Optimize PDF file sizes.
-
-### 3. 🛡️ Advanced Security
-- **Auto-Scan Integration**: Connect your **VirusTotal API Key** in Settings.
-- **Automatic Safety**: If enabled, files are strictly scanned for malware *before* any conversion starts.
-- **Privacy First**: We don't store your files. Self-Hosted conversions are temporary and deleted immediately after processing.
-
-### 4. 📜 History & Management
-- **Conversion History**: Keep track of all your past tasks.
-- **Offline Access**: History is stored locally on your device.
-- **Guest Mode**: Use the app without an account (limitations apply).
+Konvert turns photos into PDFs, trims file sizes, and edits pages directly on Android with no ads or accounts. Need Word, Excel, or PowerPoint exports? Connect the app to your own container instead of uploading to a public site.
 
 ---
 
-## 🆚 Konvert vs. Web Converters
+## What Works Offline (Zero Setup)
 
-Why download Konvert? It offers a **Hybrid** advantage:
-
-| Feature | 🚀 Konvert App | 🌐 Typical Web Converter |
-| :--- | :--- | :--- |
-| **Images** (Privacy) | **100% Offline**: Processed on your phone. No upload. | **Online**: Must upload photos to server. |
-| **Documents** (Docs/PPT) | **Self-Hosted**: Sent to your personal server, processed, then **instantly deleted**. | **Unknown**: Files often stored for hours/days. |
-| **Security** | **VirusTotal Auto-Scan** checks files before upload. | No virus scanning. |
-| **Speed** | **Instant** for local tools (Images). | **Slow**: Dependent on upload speed. |
-| **History** | **Local Log**: Keeps your history private on-device. | **None**: Data lost after closing tab. |
-| **Ads** | **Ad-Free** experience. | **Cluttered**: Full of ads/popups. |
-
-> **Note**: Document conversion (DOCX, PPTX) requires an internet connection to reach our secure helper backend. Image tools work completely offline.
+- **Images to PDF**: Combine `JPG`, `PNG`, `WEBP`, `HEIC`, and `BMP` into A4 or Letter PDFs (portrait or landscape) on-device.
+- **Image Compression**: Compress by quality percentage (e.g. `80%`) or set a target file size ceiling (e.g. `500 KB`) while preserving `PNG`/`WEBP`/`HEIC`/`JPG` formats.
+- **PDF Merge, Split & Organize**: Merge multiple PDFs, extract page ranges (`1-3, 5`) into one PDF or one file per page, drag-reorder, rotate, and delete pages.
+- **Watermark & Page Numbers**: Stamp diagonal text (`CONFIDENTIAL`, `DRAFT`, or custom text) and `Page 1 of 9` numbering.
+- **Searchable Local History & Themes**: Filter saved files by name or category (`All`, `PDF`, `Images`, `Documents`), and switch between **Classic** and **Signal** UI themes.
 
 ---
 
-## 🔧 Tech Stack
+## Optional Self-Hosted Mode (Office Docs & Lossless PDFs)
 
-- **Frontend**: Flutter (Dart)
-- **Backend**: Python (FastAPI) + LibreOffice (in Docker)
-- **Security**: VirusTotal API + Flutter Secure Storage
-- **Tools**: `flutter_image_compress`, `file_picker`, `firebase_auth`
-- **CI/CD**: GitHub Actions (Automated Testing & Building)
+For `DOC`, `DOCX`, `XLS`, `XLSX`, `PPT`, `PPTX`, `ODT`, `RTF`, and `HTML` — or lossless vector PDF tools — connect the app to your own container:
 
-## 🔄 CI/CD Pipeline
+- **Pre-Built Docker Image**: Pull `ghcr.io/tushar91316/konvert-backend:latest` with no local build step.
+- **Instant File Cleanup**: Uploaded files are deleted right after the response finishes streaming.
+- **VirusTotal Pre-Scan**: Optional SHA-256 hash check and malware scan (up to 32 MB) before conversion.
+- **Connection Test & Live Telemetry**: Built-in 5-step diagnostics (`Settings → Backend → Test Connection`) plus live server CPU, RAM, disk, and latency metrics.
 
-This project uses **GitHub Actions** to enjoy a modern DevOps workflow.
+---
 
-| Workflow | Status | Description |
-| :--- | :--- | :--- |
-| **Flutter CI** | ![Flutter CI](https://github.com/TUSHAR91316/Konvert-Website/actions/workflows/flutter_ci.yml/badge.svg?branch=main) | Automatically lints, tests, and builds the Android APK on every push. **Artifacts (APKs) are downloadable** from the Actions tab. |
-| **Backend CI** | ![Backend CI](https://github.com/TUSHAR91316/Konvert-Website/actions/workflows/backend_ci.yml/badge.svg?branch=main) | Lints Python code and verifies the Docker build to prevent deployment errors. |
+## Konvert vs. Typical Web Converters
 
-## 🚀 Getting Started!
+| | Konvert | Typical Web Converter |
+|---|---|---|
+| **Images & PDF Tools** | Runs offline on your phone | Uploads every file to a remote server |
+| **Office Documents** | Self-hosted Docker container, wiped after transfer | Stored on unknown third-party servers |
+| **Ads & Paywalls** | None | Popups, captchas, and daily file limits |
+| **Malware Check** | Optional VirusTotal pre-scan | None |
+| **History** | Stored locally in SQLite on-device | Lost when you close the tab |
 
-This application relies on a local Docker backend securely exposed via an ngrok Tunnel with a static domain, eliminating cloud hosting costs while retaining global accessibility for your mobile app.
+---
 
-1. **Download the Backend Files**
-   Because Konvert is privacy-first, you can download the backend server files (`backend.zip`) directly from our [Public GitHub Releases Page](https://github.com/TUSHAR91316/Konvert-Website/releases). Extract this `backend.zip` folder to your computer.
-2. **Configure Your Credentials**:
-   Inside the extracted folder, rename `.env.example` to `.env`. Paste your free Ngrok Auth Token and Static Domain inside this file.
-3. **Run the Backend (Docker Compose)**:
-   Navigate to the extracted folder in terminal and start the server and secure tunnel instantly:
-   ```bash
-   docker-compose up -d --build
+## Self-Hosting Quickstart (2 Minutes)
+
+1. Download **`backend.zip`** from the [Latest Release](https://github.com/TUSHAR91316/Konvert-Website/releases/latest) and extract it.
+2. Rename `.env.example` to `.env` and add your free static Ngrok credentials from [dashboard.ngrok.com](https://dashboard.ngrok.com/):
+   ```env
+   NGROK_AUTHTOKEN=your_ngrok_auth_token
+   NGROK_DOMAIN=your-static-domain.ngrok-free.app
    ```
-4. **Configure App Settings**:
-   Launch the app on your device/emulator. Navigate to the **Settings** screen inside Konvert and paste your static `.ngrok-free.app` URL into the "Backend URL" field to connect globally instantly!
+3. Start the pre-built stack:
+   ```bash
+   docker compose up -d
+   ```
+4. Open **Konvert → Settings → Backend**, paste `https://your-static-domain.ngrok-free.app`, and run **Test Connection**.
+
+For standalone Docker or troubleshooting, see [SELF_HOSTING_101.md](SELF_HOSTING_101.md).
 
 ---
 
-## 📄 License
+## Screenshots
+
+> Add mobile screenshots (`dashboard.png`, `pdf_tools.png`, `compress.png`, `signal_ui.png`) to `screenshots/` and uncomment below once captured from your device.
+>
+> ```html
+> <p align="center">
+>   <img src="screenshots/dashboard.png" width="22%" alt="Dashboard">
+>   <img src="screenshots/pdf_tools.png" width="22%" alt="PDF Tools">
+>   <img src="screenshots/compress.png" width="22%" alt="Compression Studio">
+>   <img src="screenshots/signal_ui.png" width="22%" alt="Signal UI">
+> </p>
+> ```
+
+---
+
+## License
 
 Konvert-Website is **closed-source, proprietary software** governed by the **[Proprietary License (All Rights Reserved)](LICENSE)**. Personal, non-commercial use is permitted; copying, modifying, redistributing, or selling the software is prohibited without written permission from the copyright holder.
 
 ### Third-Party Open-Source Notices
 While this project is proprietary, the website and bundled backend configuration rely on the following open-source projects, each governed by its own license:
+
 | Component | License | Usage |
 |---|---|---|
 | **React / React DOM / React Router** | MIT | Web interface and client routing |
