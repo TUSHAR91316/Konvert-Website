@@ -1,6 +1,6 @@
 # Konvert 101: Complete Setup & Self-Hosting Guide 🚀
 
-Welcome to Konvert! Because we take user privacy seriously, we don't rely on centralized cloud servers for document processing. Instead, **you** host your own private conversion backend. 
+Konvert does not upload your documents to centralized cloud servers. Instead, **you** host the conversion backend yourself. 
 
 By following this guide, you will set up a local Docker backend on your computer that your mobile app will securely communicate with. Your documents never leave your control, and everything is instantly deleted from the server after conversion.
 
@@ -32,7 +32,7 @@ Choose **one** of the two methods below to spin up your backend:
 This method spins up both the backend API and the Ngrok tunnel inside Docker automatically. You do not need to install Ngrok on your local machine.
 
 1. **Download the Backend Files**:
-   Download the **`backend.zip`** from the [Konvert Releases Page](https://github.com/TUSHAR91316/Konvert-Website/releases) (or navigate to the `/backend` folder if you cloned the source code).
+   Download the **`backend.zip`** from the [Konvert Releases Page](https://github.com/TUSHAR91316/Konvert/releases/latest) (or navigate to the `/backend` folder if you cloned the source code).
 2. **Extract & Open**:
    Extract the zip file and open a Terminal / Command Prompt inside that directory.
 3. **Configure Environment variables**:
@@ -77,7 +77,7 @@ Choose this if you want to run the Docker container manually and tunnel the traf
 
 ## 📱 Step 3: Configure the Mobile App
 
-Now that your personal cloud is running securely, point the Konvert app to it.
+Point the Konvert app to your running backend:
 
 1. **Get the App**: Download and install the latest APK from the GitHub releases page.
 2. **Go to Settings**: Open Konvert, go to **Settings** (or tap the System Status card on the Dashboard).
@@ -85,13 +85,18 @@ Now that your personal cloud is running securely, point the Konvert app to it.
    * Paste your static domain URL (including `https://`). Example: `https://fancy-otter-123.ngrok-free.app`
    * Tap **Test Connection** or save.
 4. **Convert Safely!**
-   You're all set! When converting Word, Excel, or PPT documents, they are sent to your tunnel, processed locally on your own computer, and wiped instantly.
+   When converting Word, Excel, or PPT documents, they travel over your tunnel, convert locally on your own computer, and are wiped immediately afterward.
 
 ---
 
 ## 🔍 Step 4: Verify Your Server Status & Telemetry
 
-You can check if your server and telemetry system are running properly by visiting the health details URL in your web browser:
+You can verify if your server and telemetry system are running properly using `curl` in your terminal:
+```bash
+curl -H "ngrok-skip-browser-warning: true" https://fancy-otter-123.ngrok-free.app/health/details
+```
+
+Or open the URL in your web browser:
 `https://fancy-otter-123.ngrok-free.app/health/details`
 
 It should return a live JSON response:
@@ -121,8 +126,11 @@ docker-compose up -d --build
 ```
 Alternatively, open `docker-compose.yml` and change the host port mapping (`9090:8080`).
 
+### Docker Desktop Windows Networking (`host.docker.internal`)
+Inside Docker Desktop on Windows, the Ngrok container forwards traffic to the API container via `host.docker.internal:8080`. The included `docker-compose.yml` pre-configures `extra_hosts: ["host.docker.internal:host-gateway"]` so DNS lookup succeeds inside the container.
+
 ### Ngrok Browser Warning Page
-When accessing the tunnel via a browser, Ngrok displays a warning page. **Don't worry:** the Konvert mobile client automatically sends a custom header `ngrok-skip-browser-warning` to bypass this warning and communicate with the API directly.
+When accessing the tunnel via a browser, Ngrok displays a free-tier warning page. The Konvert mobile client automatically passes the header `ngrok-skip-browser-warning: true` on every HTTP request to bypass this warning and communicate with the API directly.
 
 ### Checking Server Logs
 If document conversions are failing, inspect the logs to diagnose the issue:

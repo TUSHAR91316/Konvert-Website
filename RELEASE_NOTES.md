@@ -4,7 +4,61 @@ All notable changes, new capabilities, architectural improvements, and bug fixes
 
 ---
 
-## 📌 Version 1.7.0 (Current Release)
+## 📌 Version 1.7.1 (Current Release)
+
+### ✨ New: PDF Page Splitter
+- **Tools → PDF TOOLS → Split PDF**: pick a PDF, enter pages like `1-3, 5` (or leave empty for all), and choose **One PDF** or **Separate files**.
+- **Lossless on your backend** via the new `POST /split-pdf` endpoint (separate files arrive as a ZIP and are unpacked into a `split_<time>` folder). **Works offline** too: pages are rendered on-device (text not selectable, like the offline merge).
+- Page ranges are checked as you type; out-of-range pages, encrypted PDFs and corrupt files get clear error dialogs. Each output file is added to the Library.
+- Self-hosters: update the backend container to get `/split-pdf`; `MAX_SPLIT_FILES` (default 500) caps how many separate files one request may produce.
+
+### ✨ New: Organize PDF (Rotate, Reorder, Remove)
+- **Tools → PDF TOOLS → Organize PDF** shows a thumbnail of every page. Drag the handle to reorder, tap ↻ to rotate a page 90° clockwise (or **Rotate all**), tap 🗑 to remove it, and **Reset** to start over.
+- **Lossless on your backend** via `POST /organize-pdf` (pages are copied, not re-rendered). **Works offline**: pages are rendered on-device (text not selectable).
+
+### ✨ New: Watermark & Page Numbers
+- **Tools → PDF TOOLS → Watermark PDF**: add a diagonal text watermark (type your own or tap CONFIDENTIAL / DRAFT / COPY / SAMPLE) and/or page numbers as "Page 1 of 9", "1 / 9" or "1", centred or on the right.
+- **Vector text on your backend** via `POST /stamp-pdf`; **works offline** by rendering the pages on-device and drawing the text on top.
+- Watermarks use the built-in Helvetica font, so Latin letters, digits and punctuation are supported (up to 60 characters); other scripts are flagged as you type instead of producing missing glyphs.
+
+### ✨ New: Connection Test
+- **Settings → Backend → TEST CONNECTION** checks the URL and key as typed (before you save) in five steps: the address itself (https, `localhost` on a phone, `10.0.2.2` off the emulator), whether the server answers `/health` (ngrok error codes such as `ERR_NGROK_3200` are recognized), the API key, server CPU/RAM/disk, and CORS headers.
+- Every warning or failure comes with a specific fix, e.g. "start the server with `docker compose up -d`" or "the key must match `KONVERT_API_KEY` exactly".
+
+### ✨ New: Library Search & Category Filtering
+- Both the **Library** screen and **Files** tab now include a filename search bar (multi-term, case-insensitive) and category filter chips (**All**, **PDF**, **Images**, **Documents**).
+
+### ✨ New: Signal UI & Remember Me
+- **Signal UI**: Added an optional **Signal** interface alongside **Classic** Precision Slate, switchable in **Settings → Appearance** (`UiRoot`).
+- **Remember Me**: Added a saved "Remember me" choice on the sign-in screen.
+
+### ✨ Maximize Quality now does something
+- The **Maximize Quality** switch on the Convert screen was display-only. **On** (default): images are embedded at full resolution and offline merges render at 220 DPI. **Off**: images are downscaled to 1600 px JPEGs for much smaller PDFs, and offline merges render at 150 DPI.
+
+### 🐛 Bug Fixes
+- **Image compression**: PNG, WebP and HEIC images no longer crash (debug) or get saved as JPEG data with the wrong extension (release); the output keeps its format. Target-size compression no longer throws away a good result when a later step fails.
+- **Offline PDF merge**: merged pages are now the original page size; they were about twice as large because raster pixels were used as PDF points.
+- **Page setup**: the Page Size (A4 / Letter) and Orientation choices now apply to Images → PDF; they were ignored before.
+- **Theme toggle**: the first tap on the dashboard theme button now works when the app follows the system theme, and the Settings switch shows the theme actually on screen.
+- **Library & dashboard**: refresh automatically after a conversion; "View All →" now opens the Library.
+- **Settings**: shows the real platform instead of always "Android"; Auto-Scan can only be turned on once a VirusTotal key is saved.
+- **Windows**: file names in uploads, history and status messages are correct on Windows paths.
+- **Stability**: leaving the Convert or Compress screen mid-task no longer triggers "setState after dispose"; a single PDF gets a clear "select at least two" message; corrupt history timestamps no longer break the Library; Google sign-out failures no longer block signing out; a Google lightweight-auth failure at startup is now handled.
+- **Layout**: fixed overflows in the update dialog title, dashboard status card, featured tool badge and sign-in/sign-up link rows on narrow screens or large text.
+
+### 🛠️ Toolchain & Build Optimization
+- Android Gradle Plugin **9.5.1**, Gradle **9.9.0**, Kotlin **2.4.21**, Java **21**.
+- Production release APK now uses **R8 minification & resource shrinking** (`isMinifyEnabled`, `isShrinkResources`) plus **Dart `--obfuscate`**, with unused bundled images and `iconsx_plus` fonts removed (**93.1 MB → 60.9 MB** universal APK).
+- CI: Flutter **3.47.9**, Java **21**, Python **3.14** (Docker image on Python **3.15-slim**), current major versions of the GitHub Actions used; CI enforces **80%** line coverage.
+- Updated dependencies (`file_picker` 13.3.2, `material_ui` 1.10.0, `firebase_core` 5.1.0, `firebase_auth` 7.0.1, `cloud_firestore` 7.1.0, `pypdf` 7.0.0, `python-multipart` 0.0.33).
+
+### ✅ Testing
+- **341 app tests** (up from 30), covering every screen, service, Signal UI, and library filtering: **96.1%** line coverage.
+- **50 backend tests** (`backend/test_main.py`, pytest + FastAPI TestClient), run in backend CI.
+
+---
+
+## 📌 Version 1.7.0
 *Full Package Upgrade, Live Telemetry, In-App Direct Installer & Hybrid PDF Merge*
 
 ### 🌟 Core Highlights
@@ -12,27 +66,27 @@ This release upgrades every direct dependency to its latest available version, m
 
 ---
 
-### 🚀 Key Features & Architectural Enhancements
+### 🚀 Features & Backend Changes
 
 1. 📊 **Real-Time System Hardware Telemetry**
    - **Backend Telemetry Endpoint**: Added `psutil` hardware inspection (`GET /health/details`) reporting real-time CPU %, RAM consumption (used/total MB), and free disk space (GB).
    - **Interactive Status Modal**: Tapping the "SYSTEM STATUS" Bento card opens a real-time telemetry bottom sheet with animated progress bars, live latency ping (ms), and an instant reconnect button.
 
 2. 📲 **In-App Direct Release Downloader & Native Installer**
-   - **Seamless In-App Streaming**: Replaced external browser redirects with a built-in streaming downloader (`Dio().download`) displaying real-time download progress (`0%` → `100%`).
+   - **In-App Streaming**: Replaced external browser redirects with a built-in streaming downloader (`Dio().download`) displaying real-time download progress (`0%` → `100%`).
    - **One-Tap System Installation**: Tapping "Install Update" downloads the `.apk` directly and triggers the native Android package installer prompt via `open_file` — zero manual web browsing or file manager searching required.
 
 3. 🧩 **Lossless Hybrid Multi-PDF Merging**
-   - **Smart Fallback Engine**: Multi-PDF merges process losslessly on the self-hosted backend (`/merge-pdfs`) when connected, and automatically fall back to **100% offline** on-device merging via the `pdf` & `printing` Dart packages when offline.
+   - **Automatic Offline Fallback**: Multi-PDF merges process losslessly on the self-hosted backend (`/merge-pdfs`) when connected, and automatically fall back to **100% offline** on-device merging via the `pdf` & `printing` Dart packages when offline.
 
 4. ⚡ **Asynchronous Non-Blocking Document Processing**
    - **Async Subprocess Execution**: Replaced blocking calls with `asyncio.create_subprocess_exec()` in backend LibreOffice handlers so heavy document processing never blocks server health checks or telemetry requests.
-   - **Startup Dialog Safety**: Wrapped update checks in `addPostFrameCallback` to eliminate cold-launch UI rendering race conditions.
+   - **Startup Dialog Safety**: Wrapped update checks in `addPostFrameCallback` to avoid cold-launch UI rendering race conditions.
 
-5. 🛠️ **Refined Theme & System Persistence**
+5. 🛠️ **Theme & Storage Persistence**
    - **Theme Mode Persistence**: Persisted `ThemeMode` (`light`/`dark`) in `FlutterSecureStorage` across both the Settings toggle and the top navigation quick-toggle, surviving app restarts.
    - **Dynamic Storage Paths**: Implemented `path_provider` directory resolution and dynamic folder pickers for full Android Scoped Storage compliance.
-   - **Smart Emulator Loopback**: Configured `ConfigService` to auto-detect Android emulators (`10.0.2.2:8080`) while preserving `localhost` and Ngrok static domain configurations for physical devices.
+   - **Emulator Loopback Detection**: Configured `ConfigService` to auto-detect Android emulators (`10.0.2.2:8080`) while preserving `localhost` and Ngrok static domain configurations for physical devices.
    - **Centralized API Constants**: Centralized all endpoint routes, network timeouts, and file size thresholds in `ApiConstants`.
 
 ---
@@ -47,15 +101,15 @@ This release upgrades every direct dependency to its latest available version, m
 | `firebase_auth` | 6.5.6 | **6.6.0** | Authentication session stability |
 | `cloud_firestore` | 6.7.1 | **6.9.0** | Cloud database sync performance |
 | `google_fonts` | 6.3.3 | **8.2.1** | Inter font family typography updates |
-| `file_picker` | 10.x | **12.1.1** | High-performance document & image picker (v12 API) |
+| `file_picker` | 10.x | **12.1.1** | Document & image picker (v12 API) |
 | `flutter_secure_storage` | 10.3.1 | **11.0.0** | Hardware-backed secure storage with Windows 4.2.2 support |
 | `open_file` | 3.x | **4.0.0** | Native Android installer invocation |
 | `pdf` | 3.12.0 | **3.13.0** | Offline document rendering & PDF creation |
 | `printing` | 5.14.3 | **5.15.0** | Direct rasterization & print engine |
 | `dio` | 5.10.0 | **5.11.0** | Streaming HTTP client with Ngrok bypass headers |
-| `sqflite` | 2.4.2+1 | **2.4.3** | High-speed local history database |
+| `sqflite` | 2.4.2+1 | **2.4.3** | Local SQLite history database |
 | `flutter_image_compress` | 2.5.0 | **2.5.1** | Native image compression algorithms |
-| `package_info_plus` | 9.0.1 | **10.2.1** | Modernized app metadata platform interface |
+| `package_info_plus` | 9.0.1 | **10.2.1** | Updated app metadata platform interface |
 
 ---
 
@@ -71,7 +125,7 @@ This release upgrades every direct dependency to its latest available version, m
 ## 📌 Version 1.6.4
 *Precision Slate UI, Stability & Error Handling*
 
-* 🎨 **Precision Slate UI**: Modern, clean design system with 1px card outlines, strict 8-point grid alignment, and Slate-inspired colors.
+* 🎨 **Precision Slate UI**: Slate design system with 1px card outlines, 8-point grid alignment, and Slate-inspired colors.
 * 🎨 **Dynamic Accent Colors**: Interactive accent color swatches (Indigo, Blue, Emerald, Red) persisting in secure storage.
 * 🧭 **4-Tab Navigation**: Clean bottom navigation (Dashboard, Library, Tools, Settings) with categorized Toolbox.
 * 🔢 **Numeric Error Codes**: Structured numeric error codes (`4001`, `5001`, `5002`) with clear explanations and troubleshooting tips.
@@ -84,7 +138,7 @@ This release upgrades every direct dependency to its latest available version, m
 *UI Overhaul — Obsidian Design System*
 
 * 🌌 **Obsidian Theme**: Deep dark backgrounds with electric violet accents and Inter typography.
-* 📱 **Bottom Navigation Bar**: Modern animated bottom navigation with active dot indicators.
+* 📱 **Bottom Navigation Bar**: Animated bottom navigation with active dot indicators.
 * 🔍 **Grouped Library**: Conversion history organized by Today, Yesterday, Last Week, and Older.
 
 ---
@@ -93,7 +147,7 @@ This release upgrades every direct dependency to its latest available version, m
 *In-App Notifier & Self-Hosting Integration*
 
 * 🔔 **In-App Update Notifier**: Automatic GitHub release checking.
-* 💾 **SQLite Migration**: High-speed local database for conversion logs.
+* 💾 **SQLite Migration**: Local SQLite database for conversion logs.
 * 🐳 **Self-Hosting Guide**: Integrated in-app guide for Docker and Ngrok setups.
 
 ---
