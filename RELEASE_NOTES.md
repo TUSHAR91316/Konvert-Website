@@ -4,7 +4,39 @@ All notable changes, new capabilities, architectural improvements, and bug fixes
 
 ---
 
-## 📌 Version 1.7.1 (Current Release)
+## 📌 Version 1.7.2 (Current Release)
+
+### ✨ New: Image → Text (OCR)
+- **Tools → Image → Text**: pick a photo, screenshot or scan and tap **Extract text**. Konvert reads the printed text with Google ML Kit **on your phone**: the image is never uploaded and it works offline.
+- The text appears in a selectable box with a word count. **Copy** puts it on the clipboard; **Save as .txt** saves it to your output folder and adds it to your history.
+- Reads Latin-alphabet languages (English, Spanish, French, German, Portuguese and more). Available on Android and iPhone.
+
+### ✨ New: Batch Convert
+- **Tools → Batch Convert**: pick as many JPG, PNG, WEBP or HEIC images as you like and convert them all to **JPG, PNG or WEBP** in one go, with a quality slider for JPG and WEBP.
+- Shows progress as it goes ("Converting 3 of 10…"). Files keep their names (`IMG_2041.heic` → `IMG_2041.jpg`) and never overwrite an existing file. If one image can't be read, the rest still convert and the screen lists which ones failed and why.
+- Every converted image is added to your history.
+
+### ⚡ Faster
+- **Home screen and history**: the history is indexed by date, and the home screen loads only your three newest conversions instead of the whole list. "Remove missing" checks files in parallel.
+- **Watermarks on long PDFs**: your server now builds the watermark once per PDF and reuses it for every page of the same size.
+- **Server status checks**: lighter and quicker; the server's detailed status no longer holds up other requests while it measures CPU load.
+
+### 🐛 Bug Fixes
+- **Word, Excel, PowerPoint and text files failed to convert on the server**: the LibreOffice command used an option LibreOffice 25.2 rejects, so every office conversion through the server failed. **Self-hosters: update your backend** (`docker compose pull && docker compose up -d`).
+
+### 📦 Download Size
+- The APK is now **90.9 MB** (was 63.9 MB). Almost all of the difference is Google's text-recognition engine, which ships inside the app so Image → Text works offline and never uploads your images.
+
+### 🛠️ For Self-Hosters
+- `backend/docker-compose.yml` now pulls the pre-built image `ghcr.io/tushar91316/konvert-backend:latest` instead of building it on your machine (use `build: .` again for local development).
+
+### ✅ Testing
+- **368 app tests** (up from 341): **95.9%** line coverage. New tests cover Image → Text, Batch Convert and both new services.
+- **50 backend tests** pass.
+
+---
+
+## 📌 Version 1.7.1
 
 ### ✨ New: PDF Page Splitter
 - **Tools → PDF TOOLS → Split PDF**: pick a PDF, enter pages like `1-3, 5` (or leave empty for all), and choose **One PDF** or **Separate files**.
