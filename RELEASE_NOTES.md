@@ -4,7 +4,49 @@ All notable changes, new capabilities, architectural improvements, and bug fixes
 
 ---
 
-## 📌 Version 1.7.2 (Current Release)
+## 📌 Version 1.7.3 (Current Release)
+
+Six new PDF tools, plus a round of fixes: files end up where the app says, photos keep their quality, and images you convert to PDF never leave your phone.
+
+> ⚠️ **Install this version by hand.** In 1.7.2 and earlier, **Install Update** may not open Android's installer. Download `app-release.apk` below and open it over your current app; your settings and history are kept. Later updates can use the button again.
+
+### ✨ New PDF Tools
+Find them under **Tools**. All but PDF → Images need your server, **updated to this version**.
+- **PDF → Office**: turn a PDF into **Word, Excel, Text or RTF**. Word and RTF files keep the look of the page, but tables arrive as loose text. Use Excel for tables: it reads the ones with visible lines, one sheet each.
+- **PDF → Images**: save every page as **PNG or JPG**, on your phone.
+- **Compress PDF**: shrinks the pictures inside a PDF while text stays sharp. Choose **Balanced** or **Smallest**.
+- **Protect PDF**: adds a password (AES-256). A forgotten password can't be recovered.
+- **Unlock PDF**: removes a password you know, or limits on printing and copying.
+- **Searchable PDF**: adds text you can search and copy to scanned pages, without changing how they look. It reads printed text in the Latin alphabet, and works best in English.
+- **ODS and CSV** files can now be converted to PDF.
+
+### 🔒 Privacy & Security
+- **Images stay on your phone**: converting one image to PDF used to try your server first. Image → PDF now always runs on the device, and always follows the page size and orientation you choose.
+- **Self-hosted servers are better protected**: requests over the upload limit are refused before they are written to disk, and the setup guides now include an API key. **If your server has no `KONVERT_API_KEY`, please set one**: your tunnel address is public.
+- **Clearer wording**: the app no longer says that signing in syncs your history. History is stored only on your device.
+
+### 🐛 Bug Fixes
+- **Compress**: results are now saved to your output folder and added to your Library, instead of staying in a temporary folder that Android can clear. A second result no longer overwrites the first.
+- **Batch Convert and Compress keep full resolution**: photos were quietly scaled down to about 1920×1080.
+- **Target file size**: Konvert now also reduces the image dimensions to reach your limit (needed for PNG), and tells you when a limit can't be reached.
+- **Several documents at once**: every selected document is converted, not just the first. If one fails, the rest still convert and the screen names the one that failed.
+- **In-app updates**: added the permission Android needs to open the installer, with an **Open Web** button if it can't open.
+- **Page numbers on cropped PDFs**: numbers and watermarks are placed inside the visible page. *(Server update needed.)*
+- **Many photos to one PDF**: JPEG photos use far less memory.
+- **Split PDF**: a very large page number no longer freezes the app.
+- **Convert**: a web page sent back by a proxy or login screen is no longer saved as a PDF, and files can't be removed while converting.
+- **Sign-up**: your full name is now saved to your account.
+
+### 🛠️ For Self-Hosters
+- **Update your backend** for the new PDF tools: `docker compose pull && docker compose up -d`. If the app says "Your server is too old for this tool", this is the fix.
+- Set `KONVERT_API_KEY` in `.env`, then enter the same key in the app under **Settings → Backend**.
+
+### ✅ Testing
+- **392 app tests** and **75 backend tests** pass.
+
+---
+
+## 📌 Version 1.7.2
 
 ### ✨ New: Image → Text (OCR)
 - **Tools → Image → Text**: pick a photo, screenshot or scan and tap **Extract text**. Konvert reads the printed text with Google ML Kit **on your phone**: the image is never uploaded and it works offline.

@@ -40,7 +40,9 @@ This method spins up both the backend API and the Ngrok tunnel inside Docker aut
    ```env
    NGROK_AUTHTOKEN=your_actual_ngrok_auth_token_here
    NGROK_DOMAIN=fancy-otter-123.ngrok-free.app
+   KONVERT_API_KEY=a_long_random_password
    ```
+   **Do not skip `KONVERT_API_KEY`.** Your tunnel address is public; without a key, anyone who finds it can use your server. Any long random text works.
 4. **Launch the Stack**:
    Run the following command:
    ```bash
@@ -60,7 +62,7 @@ Choose this if you want to run the Docker container manually and tunnel the traf
    docker build -t konvert-backend .
 
    # Run the container (maps backend port 8080 to host port 8080)
-   docker run -d -p 8080:8080 --name konvert-backend konvert-backend
+   docker run -d -p 8080:8080 -e KONVERT_API_KEY=a_long_random_password --name konvert-backend konvert-backend
    ```
 2. **Expose the Port**:
    In a separate terminal window, use your preferred tunneling tool:
@@ -83,6 +85,7 @@ Point the Konvert app to your running backend:
 2. **Go to Settings**: Open Konvert, go to **Settings** (or tap the System Status card on the Dashboard).
 3. **Enter Backend URL**: 
    * Paste your static domain URL (including `https://`). Example: `https://fancy-otter-123.ngrok-free.app`
+   * Enter the same **API key** you set as `KONVERT_API_KEY`.
    * Tap **Test Connection** or save.
 4. **Convert Safely!**
    When converting Word, Excel, or PPT documents, they travel over your tunnel, convert locally on your own computer, and are wiped immediately afterward.
@@ -93,11 +96,8 @@ Point the Konvert app to your running backend:
 
 You can verify if your server and telemetry system are running properly using `curl` in your terminal:
 ```bash
-curl -H "ngrok-skip-browser-warning: true" https://fancy-otter-123.ngrok-free.app/health/details
+curl -H "ngrok-skip-browser-warning: true" -H "X-Konvert-Key: a_long_random_password" https://fancy-otter-123.ngrok-free.app/health/details
 ```
-
-Or open the URL in your web browser:
-`https://fancy-otter-123.ngrok-free.app/health/details`
 
 It should return a live JSON response:
 ```json
