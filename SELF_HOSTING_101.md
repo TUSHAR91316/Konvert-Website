@@ -32,7 +32,7 @@ Choose **one** of the two methods below to spin up your backend:
 This method spins up both the backend API and the Ngrok tunnel inside Docker automatically. You do not need to install Ngrok on your local machine.
 
 1. **Download the Backend Files**:
-   Download the **`backend.zip`** from the [Konvert Releases Page](https://github.com/TUSHAR91316/Konvert/releases/latest) (or navigate to the `/backend` folder if you cloned the source code).
+   Download the **`backend.zip`** from the [Konvert Releases Page](https://github.com/TUSHAR91316/Konvert-Website/releases/latest) (or navigate to the `/backend` folder if you cloned the source code).
 2. **Extract & Open**:
    Extract the zip file and open a Terminal / Command Prompt inside that directory.
 3. **Configure Environment variables**:
