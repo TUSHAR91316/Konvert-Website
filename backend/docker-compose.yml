@@ -2,8 +2,9 @@ version: '3.8'
 
 services:
   api:
-    # Pulls the pre-built image from GHCR (replace with 'build: .' for local dev)
+    # `docker compose pull` gets the pre-built image; `up --build` builds this folder
     image: ghcr.io/tushar91316/konvert-backend:latest
+    build: .
     restart: unless-stopped
     env_file:
       - .env
