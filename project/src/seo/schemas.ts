@@ -82,13 +82,13 @@ const SELF_HOSTING_SCHEMA: JsonLd = {
       '@type': 'HowToStep',
       'position': 2,
       'name': 'Start the Docker Backend Container',
-      'text': 'Run the pre-configured Docker Compose stack or run docker run -d -p 8080:8080 tushar91316/konvert-backend:latest.'
+      'text': 'Run the pre-configured Docker Compose stack or run docker run -d -p 8080:8080 -e KONVERT_API_KEY=a_long_random_password ghcr.io/tushar91316/konvert-backend:latest.'
     },
     {
       '@type': 'HowToStep',
       'position': 3,
       'name': 'Connect to Konvert Mobile App',
-      'text': 'Paste your forwarding tunnel URL into the Konvert Settings screen and verify connection.'
+      'text': 'Paste your forwarding tunnel URL and API key into the Konvert Settings screen and verify connection.'
     },
     {
       '@type': 'HowToStep',

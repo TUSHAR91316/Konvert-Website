@@ -40,7 +40,7 @@ export const SelfHosting: React.FC = () => {
   usePageSeo(ROUTE_SEO['/self-hosting']);
 
   const dockerComposeCmd = `docker-compose up -d --build`;
-  const runDockerCmd = `docker run -d -p 8080:8080 --name konvert-backend tushar91316/konvert-backend:latest`;
+  const runDockerCmd = `docker run -d -p 8080:8080 -e KONVERT_API_KEY=a_long_random_password --name konvert-backend ghcr.io/tushar91316/konvert-backend:latest`;
   const ngrokCmd = `ngrok http 8080 --url=your-domain.ngrok-free.app`;
 
   return (
@@ -114,7 +114,7 @@ export const SelfHosting: React.FC = () => {
             </p>
             <ol style={{ paddingLeft: '1.15rem', fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0 0 1rem 0', display: 'grid', gap: '0.35rem' }}>
               <li>Download <strong>backend.zip</strong> from Releases.</li>
-              <li>Rename <code style={{ fontFamily: 'monospace' }}>.env.example</code> to <code style={{ fontFamily: 'monospace' }}>.env</code> and add your Ngrok credentials.</li>
+              <li>Rename <code style={{ fontFamily: 'monospace' }}>.env.example</code> to <code style={{ fontFamily: 'monospace' }}>.env</code> and add your Ngrok credentials and a long random <code style={{ fontFamily: 'monospace' }}>KONVERT_API_KEY</code>.</li>
               <li>Run the stack in terminal:</li>
             </ol>
             <div className="terminal-box">
@@ -150,7 +150,7 @@ export const SelfHosting: React.FC = () => {
                 <CopyButton text={runDockerCmd} />
               </div>
             </div>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.5rem 0' }}>Expose port 8080 manually:</p>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.5rem 0' }}>Replace the example <code style={{ fontFamily: 'monospace' }}>KONVERT_API_KEY</code> with your own. Without a key, anyone who finds your address can use your server. Then expose port 8080 manually:</p>
             <div className="terminal-box">
               <div className="terminal-header">
                 <span className="terminal-dot red" />
@@ -175,7 +175,7 @@ export const SelfHosting: React.FC = () => {
         <ol style={{ paddingLeft: '1.25rem', color: 'var(--text-muted)', display: 'grid', gap: '0.4rem', fontSize: '0.925rem', marginBottom: '1.25rem' }}>
           <li>Open the Konvert mobile application on your device.</li>
           <li>Navigate to <strong>Settings</strong> or tap the <strong>System Status</strong> card on the Dashboard.</li>
-          <li>Paste your forwarding tunnel URL (e.g. <code style={{ fontFamily: 'monospace' }}>https://xxxx.ngrok-free.app</code>) into the "Backend URL" field and tap Save.</li>
+          <li>Paste your forwarding tunnel URL (e.g. <code style={{ fontFamily: 'monospace' }}>https://xxxx.ngrok-free.app</code>) into the "Backend URL" field, enter the same key you set as <code style={{ fontFamily: 'monospace' }}>KONVERT_API_KEY</code>, and tap Save.</li>
         </ol>
         <div className="solid-card" style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderLeft: '4px solid var(--emerald-500)' }}>
           <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
